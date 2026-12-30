@@ -8,9 +8,9 @@
 
 The current service does not persist user data. A restart reloads the versioned fixtures from the container image.
 
-Application logs are emitted as single-line JSON and include the deployment environment, immutable release reference, request ID, method, path, status, and duration. Query the Container Apps console logs through the deployment's Log Analytics workspace and use request IDs to correlate failures.
+Application logs are emitted as single-line JSON and include the deployment environment, immutable release reference, request ID, method, path, status, and duration. For the Cloudflare deployment, use Worker logs for live investigation and request IDs to correlate failures. The optional Azure container deployment would use its Log Analytics workspace.
 
-The `Production monitor` workflow checks the public service every 15 minutes after the repository variable `PRODUCTION_URL` is configured. Failed checks produce a failed workflow notification, and observations are retained as workflow artifacts for 30 days. Azure telemetry remains the source for request-level error and latency investigation.
+The `Production monitor` workflow checks the public Cloudflare service every 15 minutes after the repository variable `PRODUCTION_URL` is configured. Failed checks produce a failed workflow notification, and observations are retained as workflow artifacts for 30 days. It is scheduled at minutes 7, 22, 37, and 52 UTC to avoid the busiest top-of-hour period. GitHub may disable scheduled workflows after 60 days without repository activity; check the workflow state when reviewing monitoring gaps and re-enable it in Actions if needed. A scheduled GitHub workflow alone cannot establish uninterrupted availability. Cloudflare request logs provide request-level error and latency investigation.
 
 ## Reliability checks
 
