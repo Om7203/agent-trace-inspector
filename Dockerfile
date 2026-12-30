@@ -1,5 +1,8 @@
 FROM node:22-alpine
 
+# Pick up Alpine security fixes published after the Node base image was built.
+RUN apk upgrade --no-cache
+
 WORKDIR /app
 COPY src ./src
 COPY public ./public
